@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Yellowtail&family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/logo.png">
+</head>
+<body>
+<div class="sconce left"></div><div class="sconce right"></div>
+<div id="log"></div>
+<div id="handCounter" class="hidden"><span>Manche</span><b>0</b></div>
+<header id="topbar">
+  <div class="brand">♠ Poker Coaching</div>
+  <div id="handinfo">Texas Hold'em No-Limit · Blindes 10/20</div>
+  <div class="spacer"></div>
+  <button id="autoBtn" class="btn-ghost" title="Les quatre personnages jouent entre eux (cliquer à nouveau pour reprendre la main)">Jeu automatique</button>
+  <button id="endBtn"class="btn-ghost end" title="Terminer la partie et voir le bilan">Terminer la partie</button>
+  <div class="audio-ctrl">
+    <span id="trackName" title="Morceau en cours"></span>
+    <button id="nextTrackBtn" class="btn-ghost" title="Morceau suivant (N)">Suivant</button>
+    <button id="musicBtn" class="btn-ghost" title="Musique (M)">Musique : ON</button>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.55" title="Volume">
+  </div>
+</header>
+
+<div id="stageWrap">
+  <div id="stage">
+    <!-- Décor club de jazz années 60 -->
+    <div class="decor" aria-hidden="true">
+      <div class="neon"><div class="n-main">Jazz</div><div class="n-sub">CLUB · DEPUIS 1961</div></div>
+      <div class="poster"><small>CE SOIR</small><b>Le Quartet</b><i>du Caveau</i><span>22 h · entrée libre</span></div>
+      <svg class="bass" viewBox="0 0 120 380">
+        <defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#7a3512"/><stop offset=".45" stop-color="#a5521f"/><stop offset="1" stop-color="#4a1c08"/></linearGradient></defs>
+        <path d="M60 150 C40 150 30 165 32 185 C34 200 40 205 36 215 C30 225 18 235 18 265 C18 320 40 345 60 345 C80 345 102 320 102 265 C102 235 90 225 84 215 C80 205 86 200 88 185 C90 165 80 150 60 150Z" fill="url(#wood)" stroke="#2a1006" stroke-width="2"/>
+        <path d="M60 150 C40 150 30 165 32 185 C34 200 40 205 36 215 C30 225 18 235 18 265 C18 320 40 345 60 345" fill="none" stroke="#e0a060" stroke-opacity=".25" stroke-width="2"/>
+        <path d="M42 235 c-6 10 6 20 0 34 M78 235 c6 10 -6 20 0 34" stroke="#1a0904" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="56" y="14" width="8" height="200" rx="3" fill="#15100c"/>
+        <circle cx="60" cy="12" r="7" fill="#5a2a10" stroke="#2a1006" stroke-width="1.5"/>
+        <path d="M52 22 h-5 M52 34 h-5 M68 22 h5 M68 34 h5" stroke="#c9a85a" stroke-width="3" stroke-linecap="round"/>
+        <rect x="46" y="262" width="28" height="5" rx="1" fill="#d9c49a"/>
+        <path d="M52 290 L68 290 L64 330 L56 330Z" fill="#15100c"/>
+        <path d="M57.5 20 L55 290 M59.2 20 L58.5 290 M60.8 20 L61.5 290 M62.5 20 L65 290" stroke="#e8dcc0" stroke-opacity=".7" stroke-width=".6"/>
+        <path d="M60 345 L60 378" stroke="#888" stroke-width="2"/>
+      </svg>
+      <div class="haze"></div>
+    </div>
+    <div class="table-shadow"></div>
+    <div class="table">
+      <div class="rail-stitch"></div>
+      <div class="trim">
+        <div class="felt">
+          <div class="felt-line"></div>
+          <div class="felt-logo"><span>♠</span>POKER COACHING<span>♠</span></div>
+          <div class="felt-sub">TEXAS HOLD'EM · NO LIMIT</div>
+          <div class="light"></div>
+        </div>
+      </div>
+    </div>
+    <div class="shoe" title="Sabot"></div>
+    <div class="discard" title="Défausse"></div>
+    <div class="rack" title="Rack du croupier"></div>
+    <div class="drink whisky" style="left:272px;top:420px"></div>
+    <div class="drink cocktail" style="left:985px;top:415px"></div>
+
+    <div id="croupier">
+      <div id="croupierArt"></div>
+      <div class="croupier-name">Croupier</div>
+      <div id="bubble"></div>
+    </div>
+
+    <div id="potChips"></div>
+    <div id="pot">Pot : 0</div>
+    <div id="board"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+    <div id="dbtn">D</div>
+
+    <div id="actionbar" class="hidden">
+      <div id="abInfo"></div>
+      <div id="abSizes"></div>
+      <div class="ab-slider"><input id="raiseRange" type="range"><span id="raiseVal"></span></div>
+      <div class="ab-main">
+        <button id="btnFold" class="act fold">Se coucher <kbd>F</kbd></button>
+        <button id="btnCall" class="act call">Check <kbd>C</kbd></button>
+        <button id="btnRaise" class="act raise">Relancer <kbd>R</kbd></button>
+      </div>
+    </div>
+    <button id="btnNext" class="hidden">Main suivante ▶</button>
+  </div>
+</div>
+
+<div id="tally" title="Tes décisions depuis le début de la partie">
+  <div class="t good"><i>✔</i><b>0</b><span>Bonnes</span></div>
+  <div class="t ok"><i>≈</i><b>0</b><span>Imprécisions</span></div>
+  <div class="t mistake"><i>✖</i><b>0</b><span>Erreurs</span></div>
+  <div class="t blunder"><i>‼</i><b>0</b><span>Grosses erreurs</span></div>
+</div>
+<button id="coachBtn" title="Ouvrir le coach (Tab)"><span>Coach</span><b id="badge" class="hidden">0</b></button>
+<div id="toast"></div>
+
+<aside id="coachPanel">
+  <div class="cp-head">
+    <div>
+      <div class="cp-title">Ton coach</div>
+      <div id="cpStats">Aucune main analysée</div>
+    </div>
+    <button id="cpClose" class="btn-ghost" title="Fermer">✕</button>
+  </div>
+  <div id="cpMsgs">
+    <div class="msg coach intro">Salut ! Je regarde chacune de tes décisions. À la fin de chaque main, je te dis ce qui était bien, ce qui ne l'était pas, et ce que tu aurais dû faire.</div>
+  </div>
+  <div class="cp-legend"><span class="v good">✔ Bon</span><span class="v ok">≈ Imprécision</span><span class="v mistake">✖ Erreur</span><span class="v blunder">‼ Grosse erreur</span></div>
+</aside>
+
+<div id="intro" class="modal">
+  <div class="modal-card">
+    <img class="logo" src="assets/logo.webp" alt="Poker Coaching">
+    <p class="sub">Texas Hold'em No-Limit · 4 joueurs · tapis de <span id="introStack">4 000</span> · blindes 10/20 qui montent toutes les 5 mains</p>
+    <div class="levels" id="levels" role="radiogroup" aria-label="Difficulté">
+      <button data-level="easy"><b>Facile</b><span>Débutants qui font des erreurs</span><i>2 000 jetons</i></button>
+      <button data-level="normal"><b>Normal</b><span>Joueurs confirmés</span><i>4 000 jetons</i></button>
+      <button data-level="hard"><b>Difficile</b><span>Des pros qui s'adaptent à toi</span><i>6 000 jetons</i></button>
+      <button data-level="extreme"><b>Extrême</b><span>Les meilleurs du monde, aucune erreur</span><i>8 000 jetons</i></button>
+    </div>
+    <div class="opps" id="introOpps"></div>
+    <p class="hint">Après chaque main, le coach analyse tes décisions (bouton Coach en bas à gauche).<br>Raccourcis : <kbd>F</kbd> se coucher · <kbd>C</kbd> check/suivre · <kbd>R</kbd> relancer · <kbd>Espace</kbd> main suivante · <kbd>Tab</kbd> coach · <kbd>M</kbd> musique · <kbd>N</kbd> morceau suivant</p>
+    <button id="startBtn" class="big">S'asseoir à la table</button>
+  </div>
+</div>
+<div id="recapModal" class="modal hidden">
+  <div class="modal-card recap">
+    <div id="recapBody"></div>
+    <div class="rc-actions">
+      <button id="recapResume" class="big alt">Reprendre la partie</button>
+      <button id="recapNew" class="big">Nouvelle partie</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/people.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
