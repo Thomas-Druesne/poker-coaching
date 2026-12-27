@@ -1,0 +1,74 @@
+/* Petits écrans. Chargé en dernier. La classe « compact » est posée par js/responsive.js (téléphones, fenêtres étroites ou basses). */
+
+/* Fenêtres (accueil, bilan) : jamais plus hautes que l'écran, elles défilent, et le bouton pour jouer reste toujours visible */
+.modal { padding: 10px; grid-template-columns: minmax(0, 1fr); }
+.modal-card { max-width: 100%; }
+.modal-card, .modal-card.recap { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; overscroll-behavior: contain; }
+#intro #startBtn { position: sticky; bottom: 0; z-index: 2; }
+@media (max-height: 860px) {
+  #intro .modal-card { padding: 20px 28px; }
+  #intro .modal-card .logo { width: auto; max-width: 80%; max-height: 24vh; max-height: 24dvh; margin: 0 auto 6px; }
+  #intro .sub { margin-bottom: 10px; }
+  #intro .levels { margin-bottom: 10px; }
+  #intro .levels button { padding: 6px; }
+  #intro .opps { margin-bottom: 10px; }
+  #intro .hint { margin-bottom: 12px; line-height: 1.5; }
+}
+/* écrans bas (PC portables) : rappels de raccourcis retirés de l'accueil, ils sont déjà sur les boutons */
+@media (max-height: 720px) { #intro .hint { display: none; } #intro .modal-card { width: min(700px, 94vw); } }
+
+/* Barre du haut : une seule ligne */
+.brand, #topbar button { white-space: nowrap; }
+#handinfo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#topbar button, .audio-ctrl { flex: none; }
+@media (max-width: 1200px) { #trackName, #nextTrackBtn { display: none; } }
+
+/* ----- Téléphones ----- */
+body.compact kbd, body.compact #log, body.compact #handinfo, body.compact #vol, body.compact #intro .hint { display: none; }
+body.compact #topbar { height: 46px; gap: 8px; padding: 0 10px; }
+body.compact .brand { font-size: 15px; }
+body.compact.portrait .brand { display: none; }
+body.compact #topbar button { font-size: 12px; padding: 7px 10px; }
+body.compact #handCounter { display: none; }
+body.compact #tally { left: 8px; right: auto; top: 52px; bottom: auto; display: flex; gap: 4px; min-width: 0; padding: 4px; }
+body.compact #tally .t { padding: 3px 7px; }
+body.compact #tally .t span { display: none; }
+body.compact #coachBtn { left: auto; right: 8px; top: 52px; bottom: auto; padding: 7px 14px; }
+body.compact #coachPanel { left: 8px; right: 8px; top: 8px; bottom: 8px; width: auto; z-index: 90; }
+body.compact #coachPanel:not(.open) { visibility: hidden; }
+body.compact #toast { top: 98px; bottom: auto; left: 8px; right: 8px; max-width: none; }
+body.compact #stageWrap { top: 92px; overflow: hidden; }
+body.compact #topbar { overflow: hidden; }
+/* commandes à taille réelle, hors de la table réduite */
+body.compact > #actionbar, body.compact > #betbar, body.compact > #insbar { position: fixed; z-index: 40; }
+body.compact > #btnNext { position: fixed; z-index: 40; }
+body.compact > #countBox { position: fixed; z-index: 30; left: auto; right: 8px; top: 98px; width: 130px; padding: 6px 10px; }
+body.compact .act, body.compact .mini-btn, body.compact #abSizes button { min-height: 42px; }
+/* tenu debout : commandes en bas, sur toute la largeur */
+body.compact.portrait #stageWrap { bottom: 215px; }
+body.compact.portrait > #actionbar, body.compact.portrait > #betbar, body.compact.portrait > #insbar { left: 8px; right: 8px; bottom: 10px; width: auto; }
+body.compact.portrait > #btnNext { left: 50%; right: auto; bottom: 70px; translate: -50% 0; white-space: nowrap; }
+/* couché : commandes à droite de la table */
+body.compact:not(.portrait) #stageWrap { top: 50px; right: 290px; }
+body.compact:not(.portrait) > #actionbar, body.compact:not(.portrait) > #betbar, body.compact:not(.portrait) > #insbar { right: 8px; bottom: 8px; width: 282px; padding: 9px; }
+body.compact:not(.portrait) > #btnNext { right: 30px; bottom: 60px; }
+body.compact:not(.portrait) .act, body.compact:not(.portrait) .mini-btn, body.compact:not(.portrait) #abSizes button { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+body.compact:not(.portrait) > #countBox { left: 8px; right: auto; top: 98px; }
+
+/* accueil sur téléphone */
+@media (max-width: 560px) {
+  #intro .modal-card { padding: 18px 14px; width: 100%; }
+  #intro .levels:not(.nplayers) { grid-template-columns: repeat(2, 1fr); }
+  #intro .sub { font-size: 13px; }
+  .modal-card.recap { padding: 20px 14px; width: 100%; }
+  .rc-actions { flex-wrap: wrap; }
+}
+
+/* Le coach s'ouvre tout seul en fin de manche : il ne doit jamais recouvrir « suivant » ni les commandes */
+body.compact > #btnNext { z-index: 95; min-height: 44px; }
+body.compact.portrait #coachPanel { bottom: 72px; }
+body.compact.portrait > #btnNext { bottom: 14px; }
+body.compact:not(.portrait) #coachPanel { right: 298px; }
+/* couché : le score va à droite, à côté de « Coach », pour ne pas cacher un joueur */
+body.compact:not(.portrait) #tally { left: auto; right: 88px; gap: 2px; }
+body.compact:not(.portrait) #tally .t { padding: 3px 5px; }

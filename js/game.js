@@ -150,7 +150,8 @@ function render() {
 
 function fitStage() {
   const w = $('#stageWrap');
-  scale = Math.min(w.clientWidth / 1280, w.clientHeight / 720);
+  // petits écrans : on rogne le décor autour de la table (900 px utiles sur 1280) pour l'afficher plus grande
+  scale = Math.min(w.clientWidth / (document.body.classList.contains('compact') ? 900 : 1280), w.clientHeight / 720);
   $('#stage').style.transform = `scale(${scale})`;
 }
 
